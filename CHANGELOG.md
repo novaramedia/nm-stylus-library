@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Release tooling upgraded to `release-it` 21, clearing all `npm audit` vulnerabilities; releasing now needs Node 22.22+ or 24.15+, and CI runs on Node 24
+- The classes deprecated in v0.14.0 are now due for removal in v0.16.0, not v0.15.0
 
 ## [0.14.1] - 2026-06-29
 
