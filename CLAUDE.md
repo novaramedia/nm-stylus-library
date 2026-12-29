@@ -38,7 +38,7 @@ Naming conventions in generated output:
 - CSS custom properties use `--{category}-{kebab-case-name}` on `html`
 - JS exports use camelCase with `variables` and `cssVariableNames` named exports
 
-Typography font stacks are hardcoded in the build script (not in variables.json).
+Font stacks (`typography`) and the type scale (`typeScale`, keyed by `.font-size-{n}`) are in `variables.json` too. The scale is generated as Stylus lists and as a JavaScript object, so tools that draw text without CSS use the same sizes.
 
 ### Stylus Module Structure
 

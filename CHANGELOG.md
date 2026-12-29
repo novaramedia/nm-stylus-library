@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI workflow (`npm test` runs on all PRs and pushes to `main`)
 - `validate:stylus` script — compiles `index.styl` with `grid-maker()` calls and asserts no `//` leaks into CSS output
+- Type scale and font stacks in `variables.json`, so JavaScript can read them (`variables.typeScale`, `variables.typography`)
+- `--color-gold`, `--color-charcoal` and `--color-party-*` colours, used in social graphics and charts
+- `cssVariableNames.typography.fontFamilySansCondensed`
+- `npm test` now fails if a generated file differs at all from what `variables.json` produces
 
 ### Changed
 

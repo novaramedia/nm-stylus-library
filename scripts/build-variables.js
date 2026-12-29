@@ -52,6 +52,17 @@ function generateStylusContent(variables) {
     });
   content += '\n';
 
+  // Type scale, as one list per property. Position 0 is .font-size-{$font-size-first}.
+  const steps = Object.values(variables.typeScale);
+  const list = (property) => steps.map((step) => step[property]).join(' ');
+  content += '// Type scale\n';
+  content += `$font-size-first = ${Object.keys(variables.typeScale)[0]}\n`;
+  content += `$large-scale = ${list('large')}\n`;
+  content += `$small-scale = ${list('small')}\n`;
+  content += `$line-height-scale = ${list('lineHeight')}\n`;
+  content += `$letter-spacing-scale = ${list('letterSpacing')}\n`;
+  content += '\n';
+
   // Then add CSS custom properties in html block
   content += 'html\n';
   
@@ -69,13 +80,11 @@ function generateStylusContent(variables) {
     content += `  --color-${cssVar}: ${value}\n`;
   });
 
-  // Typography variables (hardcoded for Stylus/CSS usage only)
+  // Typography variables
   content += '  // typography\n';
-  content +=
-    '  --font-family-sans: helvetica-neue-lt-pro, "Helvetica Neue", Helvetica, Arial, sans-serif\n';
-  content +=
-    '  --font-family-sans-condensed: helvetica-neue-lt-pro-cond, "Helvetica Neue", Helvetica, Arial, sans-serif\n';
-  content += '  --font-family-serif: Georgia, Times, "Times New Roman", serif\n';
+  Object.entries(variables.typography).forEach(([key, value]) => {
+    content += `  --${camelToKebab(key)}: ${value}\n`;
+  });
 
   // Transition variables
   content += '  // transitions\n';
@@ -120,7 +129,20 @@ function generateJavaScriptContent(variables) {
   });
   content += '  },\n\n';
 
+  content += '  // Typography\n';
+  content += '  typography: {\n';
+  Object.entries(variables.typography).forEach(([key, value]) => {
+    content += `    ${key}: '${value}',\n`;
+  });
+  content += '  },\n\n';
 
+  content += '  // Type scale, keyed by .font-size-{n}. large and small are in rem, the rest in em\n';
+  content += '  typeScale: {\n';
+  Object.entries(variables.typeScale).forEach(([key, step]) => {
+    const values = Object.entries(step).map(([name, value]) => `${name}: ${value}`);
+    content += `    ${key}: { ${values.join(', ')} },\n`;
+  });
+  content += '  },\n\n';
 
   content += '  // Transitions (in milliseconds)\n';
   content += '  transitions: {\n';
@@ -156,8 +178,9 @@ function generateJavaScriptContent(variables) {
   content += '  },\n\n';
 
   content += '  typography: {\n';
-  content += '    fontFamilySans: \'--font-family-sans\',\n';
-  content += '    fontFamilySerif: \'--font-family-serif\',\n';
+  Object.keys(variables.typography).forEach(key => {
+    content += `    ${key}: '--${camelToKebab(key)}',\n`;
+  });
   content += '  },\n\n';
 
   content += '  transitions: {\n';
@@ -211,4 +234,4 @@ if (require.main === module) {
   buildVariables();
 }
 
-module.exports = { buildVariables };
+module.exports = { buildVariables, generateStylusContent, generateJavaScriptContent };

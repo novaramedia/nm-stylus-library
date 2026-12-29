@@ -38,6 +38,9 @@ import variables from './variables.js';
 const primaryColor = variables.colors.red; // '#FF1941'
 const mediumBreakpoint = variables.breakpoints.m; // '910px'
 
+// Type styles, keyed by .font-size-{n}, for text drawn without CSS (e.g. canvas)
+const { large, lineHeight, letterSpacing } = variables.typeScale[17]; // 4.5rem, 1em, -0.02em
+
 // Get CSS custom property names for runtime access
 const redColorVar = cssVariableNames.colors.red; // '--color-red'
 const computedRed = getComputedStyle(document.documentElement)

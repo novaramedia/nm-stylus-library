@@ -62,6 +62,43 @@ export const variables = {
     red300: '#FFB5BA',
     red200: '#FFD6D8',
     red100: '#FFE6E7',
+    gold: '#B37400',
+    charcoal: '#131313',
+    partyLabour: '#FF1941',
+    partyConservatives: '#0018F0',
+    partyLibDems: '#FDA700',
+    partyGreen: '#5FCC00',
+    partyReformUk: '#22C3F2',
+    partySnp: '#F4F901',
+    partyPlaidCymru: '#367F67',
+    partyRestoreBritain: '#051D3F',
+    partyOther: '#B97EFF',
+  },
+
+  // Typography
+  typography: {
+    fontFamilySans: 'helvetica-neue-lt-pro, "Helvetica Neue", Helvetica, Arial, sans-serif',
+    fontFamilySansCondensed: 'helvetica-neue-lt-pro-cond, "Helvetica Neue", Helvetica, Arial, sans-serif',
+    fontFamilySerif: 'Georgia, Times, "Times New Roman", serif',
+  },
+
+  // Type scale, keyed by .font-size-{n}. large and small are in rem, the rest in em
+  typeScale: {
+    7: { large: 0.5625, small: 0.571, lineHeight: 1.2, letterSpacing: 0.04 },
+    8: { large: 0.75, small: 0.714, lineHeight: 1.2, letterSpacing: 0.03 },
+    9: { large: 0.875, small: 0.857, lineHeight: 1.2, letterSpacing: 0.01 },
+    10: { large: 1, small: 1, lineHeight: 1.2, letterSpacing: 0.01 },
+    11: { large: 1.25, small: 1.14, lineHeight: 1.1, letterSpacing: -0.01 },
+    12: { large: 1.5, small: 1.36, lineHeight: 1.1, letterSpacing: -0.01 },
+    13: { large: 2, small: 1.71, lineHeight: 1, letterSpacing: -0.01 },
+    14: { large: 2.5, small: 2.29, lineHeight: 1, letterSpacing: -0.01 },
+    15: { large: 3, small: 2.86, lineHeight: 1, letterSpacing: -0.02 },
+    16: { large: 3.75, small: 3.43, lineHeight: 1, letterSpacing: -0.02 },
+    17: { large: 4.5, small: 4.29, lineHeight: 1, letterSpacing: -0.02 },
+    18: { large: 5.5, small: 5.14, lineHeight: 0.8, letterSpacing: -0.02 },
+    19: { large: 7, small: 6, lineHeight: 0.8, letterSpacing: -0.02 },
+    20: { large: 8.5, small: 6.86, lineHeight: 0.8, letterSpacing: -0.02 },
+    21: { large: 10, small: 7.71, lineHeight: 0.8, letterSpacing: -0.02 },
   },
 
   // Transitions (in milliseconds)
@@ -125,10 +162,22 @@ export const cssVariableNames = {
     red300: '--color-red-300',
     red200: '--color-red-200',
     red100: '--color-red-100',
+    gold: '--color-gold',
+    charcoal: '--color-charcoal',
+    partyLabour: '--color-party-labour',
+    partyConservatives: '--color-party-conservatives',
+    partyLibDems: '--color-party-lib-dems',
+    partyGreen: '--color-party-green',
+    partyReformUk: '--color-party-reform-uk',
+    partySnp: '--color-party-snp',
+    partyPlaidCymru: '--color-party-plaid-cymru',
+    partyRestoreBritain: '--color-party-restore-britain',
+    partyOther: '--color-party-other',
   },
 
   typography: {
     fontFamilySans: '--font-family-sans',
+    fontFamilySansCondensed: '--font-family-sans-condensed',
     fontFamilySerif: '--font-family-serif',
   },
 
