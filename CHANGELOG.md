@@ -30,7 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Deprecated
 
 - `.background-light-gray` → use `.background-gray-mid`, which is slightly lighter; removed in v2.0.0
-- `.background-gray`, `.background-green-neon`, `.background-light-blue`, `.background-teal`, `.background-acfm-pink`; removed in v2.0.0
 
 ### Removed
 
