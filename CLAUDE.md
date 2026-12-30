@@ -40,6 +40,8 @@ Naming conventions in generated output:
 
 Font stacks (`typography`) and the type scale (`typeScale`, keyed by `.font-size-{n}`) are in `variables.json` too. The scale is generated as Stylus lists and as a JavaScript object, so tools that draw text without CSS use the same sizes.
 
+Colours that only some projects need go in `palettes/{name}.json`, generated and checked the same way. `index.styl` must not import them.
+
 ### Stylus Module Structure
 
 `index.styl` is the single entry point, importing in dependency order:

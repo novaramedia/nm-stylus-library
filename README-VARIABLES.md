@@ -53,6 +53,21 @@ const styles = {
 };
 ```
 
+### Optional palettes
+
+Colours that only some projects need live in `palettes/`, not in `variables.json`. `index.styl` doesn't import them, so other sites compile nothing extra.
+
+```javascript
+import { parties } from 'nm-stylus-library/palettes/parties.js';
+parties.labour; // '#FF1941'
+```
+
+```stylus
+@import 'nm-stylus-library/palettes/parties' // adds --color-party-labour and so on
+```
+
+Edit `palettes/parties.json`, then run `npm run build:variables`. To add a palette, create its JSON file and list it in `PALETTES` in `scripts/build-variables.js`.
+
 ## Development Workflow
 
 ### Adding/Modifying Variables

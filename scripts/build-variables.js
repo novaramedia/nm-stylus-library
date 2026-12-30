@@ -6,6 +6,9 @@
  * and generates both:
  * - variables.styl (for Stylus usage)
  * - variables.js (for JavaScript usage)
+ *
+ * It does the same for each optional palette in palettes/. index.styl does not
+ * import those, so they add nothing to a site that doesn't ask for them.
  */
 
 const fs = require('fs');
@@ -14,6 +17,10 @@ const path = require('path');
 const VARIABLES_JSON_PATH = path.join(__dirname, '../variables.json');
 const VARIABLES_STYL_PATH = path.join(__dirname, '../variables.styl');
 const VARIABLES_JS_PATH = path.join(__dirname, '../variables.js');
+const PALETTES_PATH = path.join(__dirname, '../palettes');
+
+// Optional palettes: file name in palettes/ -> CSS custom property prefix
+const PALETTES = { parties: '--color-party-' };
 
 // Convert camelCase to kebab-case for CSS custom properties
 function camelToKebab(str) {
@@ -203,6 +210,19 @@ function generateJavaScriptContent(variables) {
   return content;
 }
 
+// Generate the Stylus and JavaScript files for one optional palette
+function generatePalette(name) {
+  const colors = Object.entries(JSON.parse(fs.readFileSync(path.join(PALETTES_PATH, `${name}.json`), 'utf8')));
+  const notice = `// Generated from palettes/${name}.json - do not edit, run "npm run build:variables"\n`;
+  const properties = colors.map(([key, value]) => `  ${PALETTES[name]}${camelToKebab(key)}: ${value}\n`);
+  const entries = colors.map(([key, value]) => `  ${key}: '${value}',\n`);
+
+  return {
+    [path.join(PALETTES_PATH, `${name}.styl`)]: `${notice}html\n${properties.join('')}`,
+    [path.join(PALETTES_PATH, `${name}.js`)]: `${notice}export const ${name} = {\n${entries.join('')}};\n\nexport default ${name};\n`,
+  };
+}
+
 // Main function
 function buildVariables() {
   try {
@@ -220,6 +240,12 @@ function buildVariables() {
     fs.writeFileSync(VARIABLES_JS_PATH, jsContent);
     console.log('Generated variables.js');
 
+    // Generate optional palettes
+    Object.keys(PALETTES).forEach((name) => {
+      Object.entries(generatePalette(name)).forEach(([file, content]) => fs.writeFileSync(file, content));
+      console.log(`Generated palettes/${name}.styl and palettes/${name}.js`);
+    });
+
     console.log('\nVariable synchronization complete!');
     console.log('Source: variables.json');
     console.log('Generated: variables.styl, variables.js');
@@ -234,4 +260,4 @@ if (require.main === module) {
   buildVariables();
 }
 
-module.exports = { buildVariables, generateStylusContent, generateJavaScriptContent };
+module.exports = { buildVariables, generateStylusContent, generateJavaScriptContent, generatePalette, PALETTES };

@@ -49,17 +49,8 @@
     "red300": "#FFB5BA",
     "red200": "#FFD6D8",
     "red100": "#FFE6E7",
-    "gold": "#B37400",
-    "charcoal": "#131313",
-    "partyLabour": "#FF1941",
-    "partyConservatives": "#0018F0",
-    "partyLibDems": "#FDA700",
-    "partyGreen": "#5FCC00",
-    "partyReformUk": "#22C3F2",
-    "partySnp": "#F4F901",
-    "partyPlaidCymru": "#367F67",
-    "partyRestoreBritain": "#051D3F",
-    "partyOther": "#B97EFF"
+    "ochre": "#B37400",
+    "charcoal": "#131313"
   },
   "typography": {
     "fontFamilySans": "helvetica-neue-lt-pro, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
