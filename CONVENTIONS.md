@@ -3,6 +3,24 @@
 Lightweight conventions for this design-system library. Stylus strips `//`
 comments at compile time, so these cost nothing in shipped CSS.
 
+## Versioning
+
+| Version | When | Examples |
+|---|---|---|
+| Patch | Something released is broken, and the fix makes it work as intended | Build error, wrong value, layout bug |
+| Minor | Additions, deprecations and small visual tweaks | New class or colour, slightly different button padding |
+| Major | A site must change its code, or its look changes substantially | Class removed or renamed, new default page background |
+
+To choose between minor and major: can a site update without touching its own
+code, and still look right after a quick check? If yes, it's a minor.
+
+- A bug fix that visibly changes existing sites is a minor, not a patch.
+- List visual changes under "Changed" in the changelog, so whoever updates a
+  site knows what to check.
+- Release when a site needs something, not after every merge. Until then,
+  changes collect under "Unreleased".
+- Deprecate in a minor, then remove everything together in the next major.
+
 ## Doc headers
 
 Each module, mixin, and component block gets a **one-line purpose comment**
