@@ -36,7 +36,7 @@ import variables from './variables.js';
 
 // Access design tokens directly
 const primaryColor = variables.colors.red; // '#FF1941'
-const mediumBreakpoint = variables.breakpoints.m; // '910px'
+const mediumBreakpoint = variables.breakpoints.m; // 910, in pixels
 
 // Type styles, keyed by .font-size-{n}, for text drawn without CSS (e.g. canvas)
 const { large, lineHeight, letterSpacing } = variables.typeScale[17]; // 4.5rem, 1em, -0.02em
@@ -49,7 +49,7 @@ const computedRed = getComputedStyle(document.documentElement)
 // Use with CSS-in-JS libraries
 const styles = {
   backgroundColor: variables.colors.red,
-  transition: `all ${variables.transitions.speedMedium} ease`
+  transition: `all ${variables.transitions.speedMedium}ms ease`
 };
 ```
 

@@ -24,7 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** the default page background is now off-white (`--color-gray-base`) instead of white, and is set on `body` as well as `html`. To use another colour, set `--page-background`; setting `background-color` on `html` alone no longer works
+- **Breaking:** the default page background is now off-white (`--color-gray-base`) instead of white, and is painted on `body` instead of `html`. To use another colour, set `--page-background` instead of `background-color`
+- **Breaking:** `functions/grid-function-new.styl` is now `functions/grid.styl`
+- **Breaking:** `--container-smax` and `$container-smax` are now `--container-s-max` and `$container-s-max`
 - Release tooling upgraded to `release-it` 21, clearing all `npm audit` vulnerabilities; releasing now needs Node 22.22+ or 24.15+, and CI runs on Node 24
 
 ### Deprecated
@@ -37,6 +39,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.ui-rounded-box--large` → use `.ui-rounded-box--nested`
 - `.grid--nested` / `.grid--nested-tight` → use `.grid-row--nested` / `.grid-row--nested-tight`
 - `.ui-responsive-video-container` → use `.ui-embed-container`
+- `.background-light-purple` → use `.background-lilac`
+- `--color-gray-mid-new` → use `--color-gray-mid`
+- `modules/lists.styl`, which `index.styl` never loaded; `.inline-action-list` is in `modules/ui.styl`
+- `.u-cf`, which produced no CSS
+
+### Fixed
+
+- `--breakpoint-*` custom properties, listed in `cssVariableNames.breakpoints`, were missing from the CSS
 
 ## [0.14.1] - 2026-06-29
 

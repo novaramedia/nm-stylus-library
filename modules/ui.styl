@@ -349,8 +349,7 @@ hr
 //                           formElementBase --border-gray & :disabled,
 //                           .ui-button--disabled
 //   modules/backgrounds.styl: ~line 25 (background)
-// Also: variables.json has duplicate greys (grayMid == grayMidNew == #D4D4D4).
-// ACTION: audit every --color-gray-light-old / grayMidNew usage against the
+// ACTION: audit every --color-gray-light-old usage against the
 // design-system source colours, decide the correct token per element, then
 // migrate + remove the legacy tokens in a dedicated follow-up.
 // ===========================================================================
@@ -562,7 +561,7 @@ hr
 .ux-pointer
   cursor: pointer
 
-.inline-action-list, .ui-inline-list // deprecate inline-action-list
+.inline-action-list, .ui-inline-list
   margin: 0
   li
     display: inline-block

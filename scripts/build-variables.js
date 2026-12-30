@@ -25,6 +25,7 @@ const PALETTES = { parties: '--color-party-' };
 // Convert camelCase to kebab-case for CSS custom properties
 function camelToKebab(str) {
   return str
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')  // single capital followed by a word, as in containerSMax
     .replace(/([a-z])([A-Z])/g, '$1-$2')  // lowercase letter followed by uppercase letter
     .replace(/([a-zA-Z])([0-9])/g, '$1-$2')  // letter followed by digit
     .toLowerCase();
@@ -100,10 +101,10 @@ function generateStylusContent(variables) {
     content += `  --transition-${cssVar}: ${value}ms\n`;
   });
 
-  // Breakpoints as CSS custom properties (derived from Stylus vars)
-  content += '  // breakpoints (derived from Stylus vars)\n';
+  // Breakpoints as CSS custom properties, for reading from JavaScript. Media queries can't use them.
+  content += '  // breakpoints\n';
   Object.entries(variables.breakpoints).forEach(([key, value]) => {
-    content += `  --breakpoint-${key} = $breakpoint-${key}\n`;
+    content += `  --breakpoint-${key}: ${value}px\n`;
   });
 
   return content;
@@ -260,4 +261,4 @@ if (require.main === module) {
   buildVariables();
 }
 
-module.exports = { buildVariables, generateStylusContent, generateJavaScriptContent, generatePalette, PALETTES };
+module.exports = { buildVariables, camelToKebab, generateStylusContent, generateJavaScriptContent, generatePalette, PALETTES };

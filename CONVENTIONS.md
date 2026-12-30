@@ -21,6 +21,20 @@ code, and still look right after a quick check? If yes, it's a minor.
   changes collect under "Unreleased".
 - Deprecate in a minor, then remove everything together in the next major.
 
+## Class name prefixes
+
+For new names. Existing names keep the form they have.
+
+| Prefix | For | Example |
+|---|---|---|
+| `ui-` | A visible component or a part of one | `.ui-button` |
+| `ux-` | A component defined by how it behaves rather than how it looks | `.ux-scroller` |
+| `layout-` | Arranging the elements inside a container | `.layout-split-level` |
+| `u-` | A single-purpose helper that fits no family below | `.u-visuallyhidden` |
+| None | Families named after the property they set, and the grid | `.background-red`, `.font-size-10`, `.text-uppercase`, `.mt-4`, `.grid-row` |
+
+Modifiers use `--` and always sit beside their base class: `.ui-button .ui-button--red`.
+
 ## Doc headers
 
 Each module, mixin, and component block gets a **one-line purpose comment**
@@ -58,7 +72,7 @@ Mark any deprecated class / mixin / variable with a single-line comment
 > ⚠️ **Brace-syntax files use `/* … */`, not `//`.** In indentation-syntax
 > `.styl` files (most of `modules/`), `//` line comments are stripped at
 > compile time. But in files written in CSS-like **brace/`;` syntax** — notably
-> `functions/grid-function-new.styl` — a `//` comment placed directly above an
+> `functions/grid.styl` — a `//` comment placed directly above an
 > emitted rule **leaks into the compiled CSS**, where the `/` then breaks
 > consumers' CSS minifiers (postcss-selector-parser: "Unexpected '/'"). In those
 > files write the deprecation as a block comment, which compiles to a CSS comment
