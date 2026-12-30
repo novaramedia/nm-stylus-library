@@ -15,10 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--color-ochre` colour
 - Optional political party palette in `palettes/parties`, for charts. Not part of `index.styl`; import it where needed
 - `cssVariableNames.typography.fontFamilySansCondensed`
+- `--page-background` custom property for the page colour
+- `.background-ochre` and `.ui-border--ochre`
+- `.ui-circle-image`, sized with `--ui-circle-image-size`
+- `.ui-backgrounded-box-padding--flush-bottom`
+- `.ui-text-button`
 - `npm test` now fails if a generated file differs at all from what `variables.json` produces
 
 ### Changed
 
+- **Breaking:** the default page background is now off-white (`--color-gray-base`) instead of white, and is set on `body` as well as `html`. To use another colour, set `--page-background`; setting `background-color` on `html` alone no longer works
 - Release tooling upgraded to `release-it` 21, clearing all `npm audit` vulnerabilities; releasing now needs Node 22.22+ or 24.15+, and CI runs on Node 24
 
 ### Deprecated
