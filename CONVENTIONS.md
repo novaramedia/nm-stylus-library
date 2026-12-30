@@ -26,8 +26,8 @@ Mark any deprecated class / mixin / variable with a single-line comment
 ```
 
 - `since` — the version that introduced the deprecation.
-- `Removed:` — the version it will be deleted in. Default to the **next minor**
-  (one-cycle deprecation window).
+- `Removed:` — the version it will be deleted in. Use the **next major**:
+  since v1.0.0, a minor or patch release never removes anything.
 - When the comment can't sit directly above a single symbol (e.g. two selectors
   share one declaration block), name the deprecated symbol explicitly:
 
@@ -61,7 +61,7 @@ mechanically:
 
 ```bash
 grep -rn "@deprecated since"        # every active deprecation
-grep -rn "Removed: v0.15.0"         # everything due for deletion in 0.15.0
+grep -rn "Removed: v2.0.0"          # everything due for deletion in 2.0.0
 ```
 
 When cutting a release, grep `Removed: v<this-version>` and delete those symbols

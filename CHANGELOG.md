@@ -21,6 +21,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Release tooling upgraded to `release-it` 21, clearing all `npm audit` vulnerabilities; releasing now needs Node 22.22+ or 24.15+, and CI runs on Node 24
 
+### Deprecated
+
+- `.background-light-gray` → use `.background-gray-mid`, which is slightly lighter; removed in v2.0.0
+- `.background-gray`, `.background-green-neon`, `.background-light-blue`, `.background-teal`, `.background-acfm-pink`; removed in v2.0.0
+
+### Removed
+
+- `.ui-rounded-image` → use `.ui-rounded-box`; `.ui-rounded-image--large` → use `.ui-rounded-box--nested`
+- `.ui-rounded-box--large` → use `.ui-rounded-box--nested`
+- `.grid--nested` / `.grid--nested-tight` → use `.grid-row--nested` / `.grid-row--nested-tight`
+- `.u-video-embed-container` / `.ui-responsive-video-container` → use `.ui-embed-container`
+
 ## [0.14.1] - 2026-06-29
 
 ### Fixed
