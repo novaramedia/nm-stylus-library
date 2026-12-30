@@ -63,7 +63,6 @@ export const variables = {
     red200: '#FFD6D8',
     red100: '#FFE6E7',
     ochre: '#B37400',
-    charcoal: '#131313',
   },
 
   // Typography
@@ -154,7 +153,6 @@ export const cssVariableNames = {
     red200: '--color-red-200',
     red100: '--color-red-100',
     ochre: '--color-ochre',
-    charcoal: '--color-charcoal',
   },
 
   typography: {
