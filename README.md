@@ -6,6 +6,24 @@ This is the single source of truth for NM web design system in code.
 
 This library now includes synchronized variables between Stylus and JavaScript. All design tokens (colors, spacing, typography, etc.) are available in both environments while maintaining a single source of truth. See [README-VARIABLES.md](./README-VARIABLES.md) for detailed usage instructions.
 
+## What the version number covers
+
+These are public. Removing, renaming or breaking one needs a major version (see the versioning policy in [CONVENTIONS.md](./CONVENTIONS.md)):
+
+- Class names, including the ones `grid-maker()` generates
+- CSS custom properties (`--*`)
+- Stylus variables: `$breakpoint-*`, `$container-*`, `$golden-ratio`, `$large-scale` and `$small-scale`
+- Two mixins: `grid-maker()` and `formElementBase()`
+- What `variables.js` and `palettes/*.js` export
+- File paths, as some projects import single modules
+- The import order in `index.styl`, as it decides which of two classes wins
+
+These are not, and can change at any time:
+
+- Every other mixin and Stylus variable, such as `font-size-maker()` and `spacer-maker()`
+- Form modifiers that only exist because the elements share a mixin, such as `.ui-checkbox--slimline`
+- `scripts/` and `development/`
+
 ## Dependencies
 
 This library uses the Meyer css reset and Modern-normalise.css to create a consistent reset base for styling. The Meyer reset will probably not change from v2 ever again. However Modern-normalise.css might update at some point. That project had 2 updates in 2024 so the pace of change is likely to be slow. We need to check and potentially update the file every 6 months or so.

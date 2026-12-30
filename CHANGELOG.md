@@ -15,10 +15,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--color-ochre` colour
 - Optional political party palette in `palettes/parties`, for charts. Not part of `index.styl`; import it where needed
 - `cssVariableNames.typography.fontFamilySansCondensed`
+- `--page-background` custom property for the page colour
+- `.background-ochre` and `.ui-border--ochre`
+- `.ui-circle-image`, sized with `--ui-circle-image-size`
+- `.ui-backgrounded-box-padding--flush-bottom`
+- `.ui-text-button`
 - `npm test` now fails if a generated file differs at all from what `variables.json` produces
 
 ### Changed
 
+- **Breaking:** the default page background is now off-white (`--color-gray-base`) instead of white, and is painted on `body` instead of `html`. To use another colour, set `--page-background` instead of `background-color`
+- **Breaking:** `functions/grid-function-new.styl` is now `functions/grid.styl`
+- **Breaking:** `--container-smax` and `$container-smax` are now `--container-s-max` and `$container-s-max`
 - Release tooling upgraded to `release-it` 21, clearing all `npm audit` vulnerabilities; releasing now needs Node 22.22+ or 24.15+, and CI runs on Node 24
 
 ### Deprecated
@@ -31,6 +39,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.ui-rounded-box--large` → use `.ui-rounded-box--nested`
 - `.grid--nested` / `.grid--nested-tight` → use `.grid-row--nested` / `.grid-row--nested-tight`
 - `.ui-responsive-video-container` → use `.ui-embed-container`
+- `.background-light-purple` → use `.background-lilac`
+- `--color-gray-mid-new` → use `--color-gray-mid`
+- `modules/lists.styl`, which `index.styl` never loaded; `.inline-action-list` is in `modules/ui.styl`
+- `.u-cf`, which produced no CSS
+
+### Fixed
+
+- `--breakpoint-*` custom properties, listed in `cssVariableNames.breakpoints`, were missing from the CSS
 
 ## [0.14.1] - 2026-06-29
 

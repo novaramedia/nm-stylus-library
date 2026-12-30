@@ -314,6 +314,22 @@ formElementBase() // This could be a class that is extended rather than a mixin
   &--small
     font-size: 0.75rem
 
+// A <button> that reads as inline text, for actions in a sentence or a list of links.
+.ui-text-button
+  appearance: none
+  background: none
+  border: 0
+  padding: 0
+  font-family: inherit
+  font-size: inherit
+  line-height: inherit
+  letter-spacing: inherit
+  color: inherit
+  text-align: inherit
+  cursor: pointer
+  &:hover
+    text-decoration: underline
+
 // Borders
 // -------------
 
@@ -333,8 +349,7 @@ hr
 //                           formElementBase --border-gray & :disabled,
 //                           .ui-button--disabled
 //   modules/backgrounds.styl: ~line 25 (background)
-// Also: variables.json has duplicate greys (grayMid == grayMidNew == #D4D4D4).
-// ACTION: audit every --color-gray-light-old / grayMidNew usage against the
+// ACTION: audit every --color-gray-light-old usage against the
 // design-system source colours, decide the correct token per element, then
 // migrate + remove the legacy tokens in a dedicated follow-up.
 // ===========================================================================
@@ -361,6 +376,9 @@ hr
 
 .ui-border--gray-mid
   --ui-border-color: var(--color-gray-mid)
+
+.ui-border--ochre
+  --ui-border-color: var(--color-ochre)
 
 @media screen and (max-width: $breakpoint-m)
   .ui-border--not-m
@@ -389,11 +407,24 @@ hr
     border-top-left-radius: 0
     border-top-right-radius: 0
 
+// Square image shown as a circle. Set the size with --ui-circle-image-size; pair with .ui-border for a ring.
+.ui-circle-image
+  --ui-circle-image-size: 3.25rem // 52px
+  display: block
+  box-sizing: border-box
+  width: var(--ui-circle-image-size)
+  height: var(--ui-circle-image-size)
+  border-radius: 50%
+  object-fit: cover
+
 // Boxed Elements
 // -------------
 
 .ui-backgrounded-box-padding
   padding: 1.5rem 1rem
+  // Lets media meet the box's bottom edge. .pb-0 can't: spacing utilities compile before this file.
+  &--flush-bottom
+    padding-bottom: 0
 
 // Hover Effects
 // -------------
@@ -530,7 +561,7 @@ hr
 .ux-pointer
   cursor: pointer
 
-.inline-action-list, .ui-inline-list // deprecate inline-action-list
+.inline-action-list, .ui-inline-list
   margin: 0
   li
     display: inline-block

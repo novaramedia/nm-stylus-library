@@ -2,11 +2,15 @@
 // Global defaults (html/body/img/h1) and responsive display helpers.
 // .only-mobile / .only-desktop toggle visibility at $breakpoint-s.
 
+// --page-background is the page colour. Override it on html or body instead of setting
+// background-color. It is painted on body only: browsers extend that to the whole window,
+// as long as html has no background of its own.
 html
-  background-color: var(--color-white-soft)
+  --page-background: var(--color-gray-base)
   color: var(--color-black-soft)
 
 body
+  background-color: var(--page-background)
   overscroll-behavior: none
 
 img

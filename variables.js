@@ -52,7 +52,6 @@ export const variables = {
     grayLightOld: 'rgb(190,190,190)',
     grayLight: '#EDEAEA',
     grayMid: '#D4D4D4',
-    grayMidNew: '#D4D4D4',
     red900: '#8C0E24',
     red800: '#B4122E',
     red700: '#D51536',
@@ -117,7 +116,7 @@ export const cssVariableNames = {
     containerL: '--container-l',
     containerM: '--container-m',
     containerS: '--container-s',
-    containerSMax: '--container-smax',
+    containerSMax: '--container-s-max',
   },
 
   colors: {
@@ -142,7 +141,6 @@ export const cssVariableNames = {
     grayLightOld: '--color-gray-light-old',
     grayLight: '--color-gray-light',
     grayMid: '--color-gray-mid',
-    grayMidNew: '--color-gray-mid-new',
     red900: '--color-red-900',
     red800: '--color-red-800',
     red700: '--color-red-700',

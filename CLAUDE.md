@@ -48,7 +48,7 @@ Colours that only some projects need go in `palettes/{name}.json`, generated and
 
 1. **Resets** — Meyer reset + modern-normalize
 2. **Variables** — CSS custom properties and Stylus variables
-3. **Functions** — `grid-function-new.styl` (24-column flex grid generator with `grid-maker()`)
+3. **Functions** — `grid.styl` (24-column flex grid generator with `grid-maker()`)
 4. **Utilities** — `helpers.styl` (accessibility helpers, video embeds, display utilities)
 5. **Modules** — base, layout, spacing, typography, backgrounds, ui, carousel
 
