@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.ui-rounded-image` → use `.ui-rounded-box`; `.ui-rounded-image--large` → use `.ui-rounded-box--nested`
 - `.ui-rounded-box--large` → use `.ui-rounded-box--nested`
 - `.grid--nested` / `.grid--nested-tight` → use `.grid-row--nested` / `.grid-row--nested-tight`
-- `.u-video-embed-container` / `.ui-responsive-video-container` → use `.ui-embed-container`
+- `.ui-responsive-video-container` → use `.ui-embed-container`
 
 ## [0.14.1] - 2026-06-29
 
