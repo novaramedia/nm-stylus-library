@@ -49,8 +49,7 @@
     "red300": "#FFB5BA",
     "red200": "#FFD6D8",
     "red100": "#FFE6E7",
-    "ochre": "#B37400",
-    "charcoal": "#131313"
+    "ochre": "#B37400"
   },
   "typography": {
     "fontFamilySans": "helvetica-neue-lt-pro, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
