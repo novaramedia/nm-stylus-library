@@ -38,6 +38,9 @@ import variables from './variables.js';
 const primaryColor = variables.colors.red; // '#FF1941'
 const mediumBreakpoint = variables.breakpoints.m; // '910px'
 
+// Type styles, keyed by .font-size-{n}, for text drawn without CSS (e.g. canvas)
+const { large, lineHeight, letterSpacing } = variables.typeScale[17]; // 4.5rem, 1em, -0.02em
+
 // Get CSS custom property names for runtime access
 const redColorVar = cssVariableNames.colors.red; // '--color-red'
 const computedRed = getComputedStyle(document.documentElement)
@@ -49,6 +52,21 @@ const styles = {
   transition: `all ${variables.transitions.speedMedium} ease`
 };
 ```
+
+### Optional palettes
+
+Colours that only some projects need live in `palettes/`, not in `variables.json`. `index.styl` doesn't import them, so other sites compile nothing extra.
+
+```javascript
+import { parties } from 'nm-stylus-library/palettes/parties.js';
+parties.labour; // '#FF1941'
+```
+
+```stylus
+@import 'nm-stylus-library/palettes/parties' // adds --color-party-labour and so on
+```
+
+Edit `palettes/parties.json`, then run `npm run build:variables`. To add a palette, create its JSON file and list it in `PALETTES` in `scripts/build-variables.js`.
 
 ## Development Workflow
 

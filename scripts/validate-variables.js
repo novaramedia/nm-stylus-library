@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { generateStylusContent, generateJavaScriptContent, generatePalette, PALETTES } = require('./build-variables');
 
 const VARIABLES_JSON_PATH = path.join(__dirname, '../variables.json');
 const VARIABLES_STYL_PATH = path.join(__dirname, '../variables.styl');
@@ -125,6 +126,24 @@ function validateSynchronization() {
       }
     }
     console.log('JavaScript transition variables are synchronized');
+
+    // Test: Check the generated files are exactly what variables.json produces
+    if (stylusContent !== generateStylusContent(variablesJson) || jsContent !== generateJavaScriptContent(variablesJson)) {
+      console.error('Generated files are out of date - run "npm run build:variables"');
+      process.exit(1);
+    }
+    console.log('Generated files match variables.json exactly');
+
+    // Test: Check the same for each optional palette
+    for (const name of Object.keys(PALETTES)) {
+      for (const [file, content] of Object.entries(generatePalette(name))) {
+        if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content) {
+          console.error(`${path.relative(process.cwd(), file)} is out of date - run "npm run build:variables"`);
+          process.exit(1);
+        }
+      }
+    }
+    console.log('Generated palettes match their JSON exactly');
 
     // Test: Check file timestamps (generated files should be newer or same age as JSON)
     const jsonStats = fs.statSync(VARIABLES_JSON_PATH);

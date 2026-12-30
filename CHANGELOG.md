@@ -11,10 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI workflow (`npm test` runs on all PRs and pushes to `main`)
 - `validate:stylus` script — compiles `index.styl` with `grid-maker()` calls and asserts no `//` leaks into CSS output
+- Type scale and font stacks in `variables.json`, so JavaScript can read them (`variables.typeScale`, `variables.typography`)
+- `--color-ochre` colour
+- Optional political party palette in `palettes/parties`, for charts. Not part of `index.styl`; import it where needed
+- `cssVariableNames.typography.fontFamilySansCondensed`
+- `npm test` now fails if a generated file differs at all from what `variables.json` produces
 
 ### Changed
 
 - Release tooling upgraded to `release-it` 21, clearing all `npm audit` vulnerabilities; releasing now needs Node 22.22+ or 24.15+, and CI runs on Node 24
+
+### Deprecated
+
+- `.background-light-gray` → use `.background-gray-mid`, which is slightly lighter; removed in v2.0.0
+
+### Removed
+
+- `.ui-rounded-image` → use `.ui-rounded-box`; `.ui-rounded-image--large` → use `.ui-rounded-box--nested`
+- `.ui-rounded-box--large` → use `.ui-rounded-box--nested`
+- `.grid--nested` / `.grid--nested-tight` → use `.grid-row--nested` / `.grid-row--nested-tight`
+- `.ui-responsive-video-container` → use `.ui-embed-container`
 
 ## [0.14.1] - 2026-06-29
 
